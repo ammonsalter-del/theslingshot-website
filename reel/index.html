@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Slingshot</title>
 <!--
-  The Slingshot - split-flap board for the website (MOCK).
-  Built from src/website-board.src.html by src/build-website.py; every image and sound is embedded.
-  v3 (5 Oct), a reel on one board that plays once: the logo frame (the logo and "The Slingshot" wordmark on the night),
+  The Slingshot - split-flap board for the website. Every image and sound is embedded.
+  A reel on one board that plays once: the logo frame (the logo and "The Slingshot" wordmark on the night),
   then the game pages in order, alternating the screenshots on the website (screenshots.html) with fresh shots of the
   current game, then back to the logo frame, the rocket takes off, and the board stops on the logo with a Replay button.
   Each change goes from one page straight to the next (no in-between faces) and ends before the next begins.
@@ -29,7 +28,7 @@
   }
   #wall { display: block; max-width: 100%; }
   #stage { position: relative; }
-  /* v8: the film zoomed 6% inside the board, so the maker's mark in its bottom-right corner falls outside ("the v shows up") */
+  /* the film zoomed 6% inside the board, so the maker's mark in its bottom-right corner falls outside */
   #filmbox { position: absolute; overflow: hidden; opacity: 0; transition: opacity .7s ease; pointer-events: none; background: var(--night); }
   #filmbox.on { opacity: 1; }
   #logovid { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); }
@@ -58,7 +57,7 @@
 <body>
 <div id="stage">
 <canvas id="wall" role="img" aria-label="The Slingshot"></canvas>
-<!-- v7: the reel ends with the owner's logo film (Logointro.mp4, beside this page) -->
+<!-- the reel ends with the owner's logo film (Logointro.mp4, beside this page) -->
 <div id="filmbox"><video id="logovid" src="Logointro.mp4" muted playsinline preload="auto" aria-label="The Slingshot logo"></video></div>
 </div>
 <p id="caption">&nbsp;</p>
@@ -70,7 +69,6 @@
   <button id="sound" type="button" aria-pressed="false"
     title="Sound: &quot;pragotron_split-flap-display.wav&quot; by matucha, https://freesound.org/s/174056/, CC BY-NC 4.0">🔈 Sound off</button>
 </div>
-<!-- v10: the sound credit, visible (approved 5 Oct); the licence page carries the full credit -->
 <p id="credit"><a href="../licence.html#other-material" target="_top">Sound: matucha, CC BY-NC 4.0</a></p>
 <script>
 (function () {
@@ -80,8 +78,8 @@
   var params = new URLSearchParams(location.search);
 
   // ---------- the board (logical pixels) and its two layouts ----------
-  // v3: many small tiles (24 x 15) with hairline 1 px gaps, like a real split-flap wall
-  var COLS = 16, ROWS = 10, TS = 63, TG = 1, PERS = 1100;   // v4: larger tiles ("The tiles are a little small")
+  // many small tiles (24 x 15) with hairline 1 px gaps, like a real split-flap wall
+  var COLS = 16, ROWS = 10, TS = 63, TG = 1, PERS = 1100;
   var BW = COLS * TS + (COLS - 1) * TG, BH = ROWS * TS + (ROWS - 1) * TG;
   var board = { cols: COLS, rows: ROWS, w: BW, h: BH };
   // wide: room above for the rocket; narrow (under 700 px): the same board with smaller margins
@@ -95,19 +93,11 @@
   var SETTLED_GRID = 0.3;
   if (params.get('grid') !== null && isFinite(parseFloat(params.get('grid')))) SETTLED_GRID = Math.max(0, Math.min(1, parseFloat(params.get('grid'))));
 
-  // ---------- timeline (seconds): the reel plays once ----------
-  // the logo frame holds 2 s; each page change is done in about 0.65 s, then the page holds about 1.7 s
-  // v6 ("the transitions are still a little fast, and the intro slide is too short"): the logo opens for 4 s; a change
-  // takes about 1 s; each page then holds about 2.4 s
-  var T_FIRST = 3.0, STEP = 3.4, PAGE_T = [];   // v8: the opening logo 3 s ("the intro is too long")
+  var T_FIRST = 3.0, STEP = 3.4, PAGE_T = [];
   for (var pi = 0; pi < N; pi++) PAGE_T.push(T_FIRST + pi * STEP);
   var T_END = T_FIRST + N * STEP;   // back to the logo frame
-  // v6 ending ("the end slide is messy"): one flip back to the logo, which settles and holds; then the rocket takes off
-  // with the game's own launch sound, and when it has gone it comes quietly back into the logo (no second flip)
   var FLY = 1.6, IGN = 0.3, T_IGN = T_END + 2.2, T_LIFT = T_IGN + IGN, T_EXIT = T_LIFT + FLY,
       T_BACK0 = T_EXIT + 0.9, T_BACK1 = T_BACK0 + 0.9, T_SETTLE = T_BACK1, TOTAL = T_BACK1 + 1.2;
-  // v7 ("I would end with this ... with no sounds of the board"): the board turns back to the logo without a sound,
-  // and the owner's logo film then plays over the board with its own sound; the board's rocket is not used
   T_IGN = T_LIFT = T_EXIT = T_BACK0 = T_BACK1 = 1e9; TOTAL = T_SETTLE = T_END + 1.3;
   var FLIP = 0.32, SPREAD = 0.55, LOOK = 0.25;   // LOOK: how long the tile look takes to fade once the tiles settle
 
@@ -437,8 +427,6 @@
     if (!soundOn || !actx || actx.state !== 'running' || !b) return;
     if (cur) cur.gain.setTargetAtTime(0, actx.currentTime, 0.06);
     var s = actx.createBufferSource(), g = actx.createGain();
-    // v4: the clatter lasts only while the board turns ("The sound is always on even when the screen is not moving"):
-    // full for the change, faded out by about 1 s, the clip stopped soon after
     var t0 = actx.currentTime;
     g.gain.setValueAtTime(FLAP_GAIN, t0);
     if (!full) g.gain.setTargetAtTime(0, t0 + 1.0, 0.08);
@@ -512,8 +500,8 @@
     lastNow = now;
     var e0 = e; e = Math.min(TOTAL, e + dt);
     if (dt > 0 && T_IGN > e0 && T_IGN <= e) playLaunch();
-    var due = soundTimes.filter(function (s) { return s > e0 && s <= e && s < T_END; });   // v7: no board sound at the end
-    if (dt > 0 && due.length) playFlap(due[0] >= T_END);   // v5: the logo's own clatter at the end runs out in full
+    var due = soundTimes.filter(function (s) { return s > e0 && s <= e && s < T_END; });   // no board sound at the end
+    if (dt > 0 && due.length) playFlap(due[0] >= T_END);   // the logo's own clatter at the end runs out in full
     show(e);
     if (e >= TOTAL) { raf = 0; startFilm(); return; }
     raf = requestAnimationFrame(frame);
@@ -537,7 +525,7 @@
   }
   function finish() {   // the board stops on the logo; Replay takes the place of Pause
     var hadFocus = document.activeElement === playBtn;
-    playing = false; ended = true; setPlayLabel(); clearInterval(stillTimer);   // v5: no hush, so the logo's sound ends the reel
+    playing = false; ended = true; setPlayLabel(); clearInterval(stillTimer);   // no hush, so the logo's sound ends the reel
     playBtn.hidden = true; replayBtn.hidden = false;
     if (hadFocus) replayBtn.focus();
   }
@@ -575,7 +563,7 @@
     var narrow = window.innerWidth < 700, m = narrow ? 'narrow' : 'wide';
     if (m !== mode) applyLayout(m);
     var availW = Math.max(200, document.documentElement.clientWidth - 32);
-    // v9: fit inside its window both ways (as an embedded frame on the website too), leaving the caption's and the
+    // fit inside its window both ways (as an embedded frame on the website too), leaving the caption's and the
     // buttons' own height below the board
     var below = capEl.offsetHeight + 10 + document.getElementById('controls').offsetHeight + 12 + document.getElementById('credit').offsetHeight + 8;
     var availH = Math.max(160, window.innerHeight - 32 - below);
