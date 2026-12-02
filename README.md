@@ -4,9 +4,9 @@ A free, open-source startup simulation for teaching entrepreneurship and innovat
 
 **Version 2.2.2** | Released November 2026
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20749017.svg)](https://doi.org/10.5281/zenodo.20749017)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24751000.svg)](https://doi.org/10.5281/zenodo.24751000)
 
-**Play:** https://slingshotsim.org/play · **Website:** https://slingshotsim.org · **Archived release (Zenodo):** https://doi.org/10.5281/zenodo.20749017
+**Play:** https://slingshotsim.org/play · **Website:** https://slingshotsim.org · **Archived release (Zenodo):** https://doi.org/10.5281/zenodo.24751000
 
 ![The Slingshot Screenshot](docs/screenshot.png)
 
@@ -119,7 +119,7 @@ If you use this game in teaching or research, please cite:
 
 ```
 Salter, A., Baruffaldi, S., & Bignone, F. (2026). The Slingshot: An AI Startup Simulation
-(Version 2.2) [Software]. Zenodo. https://doi.org/10.5281/zenodo.20749017
+(Version 2.2.2) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24751000
 ```
 
 BibTeX:
@@ -128,10 +128,10 @@ BibTeX:
   author    = {Salter, Ammon and Baruffaldi, Stefano and Bignone, Federico},
   title     = {The Slingshot: An AI Startup Simulation},
   year      = {2026},
-  version   = {2.0},
+  version   = {2.2.2},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.20749017},
-  url       = {https://doi.org/10.5281/zenodo.20749017}
+  doi       = {10.5281/zenodo.24751000},
+  url       = {https://doi.org/10.5281/zenodo.24751000}
 }
 ```
 

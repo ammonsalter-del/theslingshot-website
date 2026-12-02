@@ -7,7 +7,7 @@ type: software
 authors:
   - given-names: Ammon
     family-names: Salter
-    orcid: 'https://orcid.org/0000-0002-4314-4090'
+    orcid: 'https://orcid.org/0000-0003-2065-1268'
     affiliation: Warwick Business School, University of Warwick
   - given-names: Stefano
     family-names: Baruffaldi
@@ -37,7 +37,7 @@ license:
   - CC-BY-NC-SA-4.0
   - PolyForm-Noncommercial-1.0.0
 version: '2.2.2'
-doi: 10.5281/zenodo.20749017
+doi: 10.5281/zenodo.24751000
 date-released: '2026-11-26'
 funding:
   - type: grant
